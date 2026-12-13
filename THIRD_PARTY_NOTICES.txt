@@ -1,0 +1,17 @@
+MCphone Audio (mcphone-audio) bundles the following pure-Java permissive-licensed libraries
+(relocated under com.mcphone.audio.shaded.*):
+
+1. JavaMP3 (fr.delthas:javamp3:1.0.1)
+   License: MIT License
+   Copyright (c) delthas
+
+2. Concentus (io.github.jaredmdobson:concentus:1.0.2)
+   License: BSD-3-Clause / Xiph.Org Opus License
+   Copyright (c) Logan Stromberg / Xiph.Org Foundation and contributors
+
+3. JAAD (de.sfuhrm:jaad:0.8.7)
+   License: Public Domain / MIT-compatible
+   Copyright (c) JAAD contributors / Stephan Fuhrmann
+
+Built-in decoders (WAV/PCM, RFC 9639 FLAC, Ogg container, LWJGL STBVorbis bridge,
+metadata tag parser, OLA time-stretcher, and AudioFocusManager) are licensed under MIT.

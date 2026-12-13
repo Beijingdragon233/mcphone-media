@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "Universal pure-Java multi-format audio decoding, playback, metadata, and AudioFocus library for Minecraft mods (WAV, PCM, OGG Vorbis, Ogg Opus, FLAC, M4A/AAC, MP3).",
+  "authors": ["${mod_authors}"],
+  "contact": {
+    "homepage": "${mod_repo_url}",
+    "sources": "${mod_repo_url}",
+    "issues": "${mod_repo_url}/issues"
+  },
+  "license": "${mod_license}",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.mcphone.audio.loader.McphoneAudioFabric"
+    ]
+  },
+  "depends": {
+    "java": ">=17"
+  }
+}

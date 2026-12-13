@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[40,)"
+license="${mod_license}"
+issueTrackerURL="${mod_repo_url}/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+displayURL="${mod_repo_url}"
+authors="${mod_authors}"
+description='''
+Universal pure-Java multi-format audio decoding, playback, metadata, and AudioFocus library for Minecraft mods.
+Supports WAV, PCM, OGG Vorbis, Ogg Opus, FLAC, M4A/MP4/AAC, and MP3 with permissive open-source licenses only.
+'''
+
+[[dependencies.${mod_id}]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="CLIENT"
