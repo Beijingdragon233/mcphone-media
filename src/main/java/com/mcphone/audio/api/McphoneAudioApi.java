@@ -7,6 +7,7 @@ import com.mcphone.audio.codec.Mp3Codec;
 import com.mcphone.audio.codec.OggOpusCodec;
 import com.mcphone.audio.codec.OggVorbisCodec;
 import com.mcphone.audio.codec.WavPcmCodec;
+import com.mcphone.media.bridge.Lib325SoftBridge;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -107,9 +108,27 @@ public final class McphoneAudioApi {
                 }
             }
         }
+        // 复合解码第二层：纯 Java 解码器不支持或失败时（如 MPEG-2 MP3 / WMA / ALAC / AAC-HE / 视频音轨），
+        // 自动软接 lib325 系统原生音频桥转码为 WAV 后再读入，保留已解析的音频元数据。
+        byte[] nativeWav = Lib325SoftBridge.decodeAudioToWav(data, formatHint);
+        if (nativeWav != null && nativeWav.length > 44) {
+            try {
+                DecodedAudio wavDecoded = new WavPcmCodec().decode(nativeWav, "wav");
+                AudioMetadata meta = readMetadata(data, formatHint);
+                if (meta != null && !meta.isEmpty()) {
+                    AudioMetadata merged = meta.durationMs() > 0 ? meta : meta.withDurationMs(wavDecoded.durationMs());
+                    return new DecodedAudio(wavDecoded.pcm16Le(), wavDecoded.sampleRate(), wavDecoded.channels(),
+                            detectFormat(data, formatHint), merged);
+                }
+                return wavDecoded;
+            } catch (IOException e) {
+                if (lastErr == null) lastErr = e;
+            }
+        }
         if (lastErr != null) throw lastErr;
         throw new IOException("不支持的音频格式（" + (formatHint == null || formatHint.isBlank() ? "未知" : formatHint)
-                + "），当前支持：" + supportedFormatNames());
+                + "），当前支持：" + supportedFormatNames()
+                + (Lib325SoftBridge.isAvailable() ? " + lib325 系统原生解码" : ""));
     }
 
     /** 从磁盘文件解码为标准 16-bit Signed Little-Endian PCM。 */

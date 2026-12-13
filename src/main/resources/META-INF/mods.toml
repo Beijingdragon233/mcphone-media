@@ -10,8 +10,8 @@ displayName="${mod_name}"
 displayURL="${mod_repo_url}"
 authors="${mod_authors}"
 description='''
-Universal pure-Java multi-format audio decoding, playback, metadata, and AudioFocus library for Minecraft mods.
-Supports WAV, PCM, OGG Vorbis, Ogg Opus, FLAC, M4A/MP4/AAC, and MP3 with permissive open-source licenses only.
+Universal pure-Java composite multimedia library for Minecraft mods.
+Covers Audio (WAV/PCM/OGG Vorbis/Ogg Opus/FLAC/M4A-AAC/MP3), Images (PNG/JPG/GIF/BMP + animated GIF), Video (MP4 probe, GIF/MJPEG playback), Synchronized Lyrics (LRC/ELRC), and automatic soft fallback to lib325 OS native bridges (HEIC/WebP/AVIF/Media Foundation/FFmpeg).
 '''
 
 [[dependencies.${mod_id}]]
