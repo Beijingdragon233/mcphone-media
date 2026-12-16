@@ -84,6 +84,8 @@ shadowJar {
     exclude 'META-INF/*.RSA'
     exclude 'META-INF/MANIFEST.MF'
     exclude 'META-INF/maven/**'
+    // 排除被重定位的三方库（如 jaad）残留的 JavaSound SPI 声明，避免 NeoForge/Forge JPMS 启动报 InvalidModuleDescriptorException
+    exclude 'META-INF/services/javax.sound.sampled.spi.*'
     exclude 'module-info.class'
     exclude 'META-INF/versions/**/module-info.class'
 
