@@ -1,0 +1,74 @@
+name: Publish to CurseForge
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing GitHub Release tag to publish (e.g. v0.2.1)'
+        required: true
+        type: string
+        default: v0.2.1
+      release_type:
+        description: 'Release channel'
+        required: true
+        default: release
+        type: choice
+        options:
+          - release
+          - beta
+          - alpha
+
+jobs:
+  publish:
+    name: Publish Universal JAR to CurseForge
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download release JAR & notes
+        id: payload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          VERSION="${TAG#v}"
+          JAR_NAME="mcphone-media-${VERSION}-universal.jar"
+          mkdir -p dist
+          gh release download "$TAG" --pattern "$JAR_NAME" --dir dist
+          test -f "dist/${JAR_NAME}"
+          gh release view "$TAG" --json body --jq '.body' > changelog.md
+          if [ ! -s changelog.md ]; then
+            echo "Full release notes: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}" > changelog.md
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "jar=dist/${JAR_NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish to CurseForge
+        uses: Kira-NT/mc-publish@v3.3.1
+        with:
+          curseforge-id: ${{ vars.CURSEFORGE_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: ${{ steps.payload.outputs.jar }}
+          name: MCPhone Media ${{ inputs.tag }} (Universal)
+          version: ${{ steps.payload.outputs.version }}
+          version-type: ${{ inputs.release_type }}
+          changelog-file: changelog.md
+          loaders: |
+            fabric
+            neoforge
+            forge
+          game-versions: |
+            1.20.1
+            1.21.1
+            1.21.11
+            26.1.2
+            26.2
+            26.3
+            26.4
+          environment: client
+          java: |
+            17
+            21
+            25
