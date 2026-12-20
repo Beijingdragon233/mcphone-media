@@ -7,7 +7,7 @@ on:
         description: 'Existing GitHub Release tag to publish (e.g. v0.2.1)'
         required: true
         type: string
-        default: v0.2.1
+        default: v0.2.2
       release_type:
         description: 'Release channel'
         required: true
