@@ -3,7 +3,7 @@
 CurseForge 后台快速填写参考（不要把这段注释贴进 Description 正文）
 ========================================================================
 Project Name:     MCPhone Media
-Short Summary:    Universal pure-Java multimedia library (audio, images, video, lyrics) for MCphone mods across Fabric, NeoForge & Forge (1.20.1–26.4).
+Short Summary:    Universal pure-Java multimedia library (audio, images, video, lyrics) for MCphone mods across Fabric, NeoForge & Forge (1.20.1–26.4.1).
 Main Category:    API and Library
 Additional Cats:  Utility & QoL, Addons
 License:          MIT
